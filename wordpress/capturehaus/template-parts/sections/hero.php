@@ -4,7 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $s       = $args['section'];
 $first   = 0 === $args['index'];
-$heading = $first ? 'h1' : 'h2';
+// On the first hero, the "Page heading (H1)" field (if set) is the H1, shown as the small line,
+// and the big headline becomes a styled paragraph.
+$seo_h1  = $first && ! empty( $s['h1'] );
+$heading = $seo_h1 ? 'p' : ( $first ? 'h1' : 'h2' );
 ?>
 <section class="hero"<?php echo $first ? ' id="top"' : ''; ?>>
 	<?php if ( $s['video'] ) : ?>
@@ -18,7 +21,11 @@ $heading = $first ? 'h1' : 'h2';
 	<div class="hero__scrim" aria-hidden="true"></div>
 
 	<div class="container hero__content">
-		<?php if ( $s['eyebrow'] ) : ?><p class="eyebrow eyebrow--light"><span class="dot"></span> <?php echo esc_html( $s['eyebrow'] ); ?></p><?php endif; ?>
+		<?php if ( $seo_h1 ) : ?>
+			<h1 class="eyebrow eyebrow--light"><?php echo esc_html( $s['h1'] ); ?></h1>
+		<?php elseif ( $s['eyebrow'] ) : ?>
+			<p class="eyebrow eyebrow--light"><span class="dot"></span> <?php echo esc_html( $s['eyebrow'] ); ?></p>
+		<?php endif; ?>
 		<<?php echo $heading; ?> class="hero__title"><?php echo capturehaus_text( $s['title'] ); // phpcs:ignore ?></<?php echo $heading; ?>>
 		<?php if ( $s['lede'] ) : ?><p class="hero__lede"><?php echo esc_html( $s['lede'] ); ?></p><?php endif; ?>
 		<div class="hero__ctas">
