@@ -45,7 +45,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php if ( $gallery = get_field( 'gallery' ) ) : ?>
-		<section class="gallery" aria-label="<?php esc_attr_e( 'Gallery', 'capturehaus' ); ?>">
+		<section class="gallery gallery--standalone" aria-label="<?php esc_attr_e( 'Gallery', 'capturehaus' ); ?>">
 			<div class="gallery__track">
 				<?php foreach ( $gallery as $img ) : ?>
 					<?php echo capturehaus_image( $img, '', '(min-width: 900px) 40vw, 80vw' ); // phpcs:ignore ?>

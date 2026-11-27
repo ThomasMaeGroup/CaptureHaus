@@ -313,9 +313,11 @@ section[id] { scroll-margin-top: 84px; }
 
 /* ---------- Gallery strip ---------- */
 .gallery { background: var(--c-ink); padding-bottom: clamp(72px, 10vw, 140px); overflow: hidden; }
-.gallery__track { display: flex; gap: 16px; width: max-content; animation: drift 60s linear infinite; }
+.gallery__track { display: flex; gap: clamp(16px, 2vw, 28px); width: max-content; animation: drift 60s linear infinite; }
 .gallery__track img { height: clamp(220px, 32vw, 420px); width: auto; border-radius: 18px; object-fit: cover; }
 .gallery:hover .gallery__track { animation-play-state: paused; }
+/* On its own (case studies) the band has no heading above it, so give it equal space top and bottom. */
+.gallery--standalone { padding-block: clamp(40px, 6vw, 88px); }
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
 
 /* ---------- CTA band ---------- */
