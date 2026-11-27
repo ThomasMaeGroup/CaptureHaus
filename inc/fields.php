@@ -99,7 +99,7 @@ function ch_group( $key, $title, $fields, $location, $extra = array() ) {
 
 /* ---------- Shared choices (case study details and the case study filter) ---------- */
 function ch_sector_choices() {
-	$sectors = array( 'Estate agent / lettings', 'Restaurant / café', 'Pub / bar', 'Holiday let', 'Hotel / venue', 'Shop / retail', 'Property developer', 'Other' );
+	$sectors = array( 'Estate agent / lettings', 'Restaurant / café', 'Pub / bar', 'Holiday let', 'Hotel / venue', 'Shop / retail', 'Health / wellbeing', 'Office / commercial', 'Property developer', 'Other' );
 	return array_combine( $sectors, $sectors );
 }
 function ch_service_choices() {
@@ -349,6 +349,7 @@ function ch_section_layouts() {
 				ch_field( 'number', 'count', 'How many', array( 'default_value' => 3, 'min' => 1, 'max' => 12 ) ),
 				ch_field( 'select', 'sector', 'Only this sector (optional)', array( 'choices' => ch_sector_choices(), 'allow_null' => 1, 'wrapper' => array( 'width' => 50 ) ) ),
 				ch_field( 'select', 'service', 'Only this service (optional)', array( 'choices' => ch_service_choices(), 'allow_null' => 1, 'wrapper' => array( 'width' => 50 ) ) ),
+				ch_bool( 'this_page', 'Only case studies picked for this page', array( 'instructions' => 'Lists case studies whose "Show on these pages" includes this page (e.g. jobs in this town).' ) ),
 			),
 		),
 	);
@@ -416,6 +417,12 @@ add_action( 'acf/init', function () {
 		ch_url( 'tour_url', 'Live 360° tour link', array( 'wrapper' => array( 'width' => 50 ) ) ),
 		ch_url( 'plan_url', '3D floor plan link', array( 'wrapper' => array( 'width' => 50 ) ) ),
 		ch_gallery( 'gallery', 'Gallery' ),
+		ch_field( 'relationship', 'show_on', 'Show on these pages', array(
+			'instructions'  => 'Area or sector pages this job belongs on, e.g. the town it was shot in. Pages with a "Latest case studies" section set to "Only case studies picked for this page" list it.',
+			'post_type'     => array( 'page' ),
+			'filters'       => array( 'search' ),
+			'return_format' => 'id',
+		) ),
 	), array(
 		array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'case_study' ) ),
 	), array( 'menu_order' => 0 ) );
