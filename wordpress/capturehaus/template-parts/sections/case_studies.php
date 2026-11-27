@@ -11,6 +11,10 @@ if ( ! empty( $s['service'] ) ) {
 	// "Services delivered" is a checkbox, stored as a serialised list.
 	$meta[] = array( 'key' => 'services', 'value' => '"' . $s['service'] . '"', 'compare' => 'LIKE' );
 }
+if ( ! empty( $s['this_page'] ) ) {
+	// "Show on these pages" is a relationship field, stored as a serialised list of IDs.
+	$meta[] = array( 'key' => 'show_on', 'value' => '"' . get_the_ID() . '"', 'compare' => 'LIKE' );
+}
 $query = new WP_Query( array(
 	'post_type'           => 'case_study',
 	'posts_per_page'      => max( 1, (int) $s['count'] ),
