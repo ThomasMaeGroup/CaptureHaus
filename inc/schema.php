@@ -40,12 +40,25 @@ function capturehaus_parent_organization() {
 	);
 }
 
-/** Areas served: Wiltshire plus the towns listed in Site settings > Footer. */
+/** Areas served: Wiltshire, the published town pages under /areas/, and any towns in Site settings > Footer. */
 function capturehaus_areas_served() {
-	$areas = array( array( '@type' => 'AdministrativeArea', 'name' => 'Wiltshire' ) );
+	$names = array();
+	$hub   = get_page_by_path( 'areas' );
+	if ( $hub && 'publish' === $hub->post_status ) {
+		foreach ( get_pages( array( 'parent' => $hub->ID, 'sort_column' => 'menu_order,post_title' ) ) as $page ) {
+			$names[] = wp_strip_all_tags( get_the_title( $page ) );
+		}
+	}
 	foreach ( capturehaus_lines( capturehaus_option( 'footer_towns' ) ) as $town ) {
-		if ( 0 !== strcasecmp( $town, 'Wiltshire' ) ) {
-			$areas[] = array( '@type' => 'Place', 'name' => ucfirst( preg_replace( '/^the\s+/i', 'The ', $town ) ) );
+		$names[] = ucfirst( preg_replace( '/^the\s+/i', 'The ', $town ) );
+	}
+	$areas = array( array( '@type' => 'AdministrativeArea', 'name' => 'Wiltshire' ) );
+	$seen  = array( 'wiltshire' => true );
+	foreach ( $names as $name ) {
+		$key = strtolower( $name );
+		if ( $name && empty( $seen[ $key ] ) ) {
+			$seen[ $key ] = true;
+			$areas[]      = array( '@type' => 'Place', 'name' => $name );
 		}
 	}
 	return $areas;

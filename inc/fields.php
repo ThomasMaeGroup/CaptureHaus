@@ -123,6 +123,7 @@ function ch_section_layouts() {
 			'display'    => 'block',
 			'sub_fields' => array(
 				ch_tab( 'Text' ),
+				ch_text( 'h1', 'Page heading (H1)', array( 'instructions' => 'The page\'s main heading for Google, with its search term, e.g. "360° tours and floor plans in Wiltshire". Shown as the small line above the headline (instead of the line below). Leave empty to use the headline.' ) ),
 				ch_text( 'eyebrow', 'Small line above the headline' ),
 				ch_text( 'title', 'Headline', array( 'instructions' => 'Wrap a word in *asterisks* to italicise it.' ) ),
 				ch_area( 'lede', 'Intro text' ),
